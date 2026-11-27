@@ -10,8 +10,16 @@ export const Section = styled.section`
 `
 
 export const Hero = styled(Section)`
-	padding: calc(var(--space-xl) * 2.5) 0 calc(var(--space-xl) * 2);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-height: calc(100svh - var(--nav-height) - var(--space-lg));
+	padding: var(--space-xl) 0;
 	max-width: 680px;
+
+	@media (min-width: 768px) {
+		min-height: calc(100svh - var(--nav-height) - var(--space-xl));
+	}
 `
 
 export const SectionTitle = styled.h2`
@@ -55,9 +63,9 @@ export const HeroMeta = styled.p`
 
 export const HeroActions = styled.div`
 	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: var(--space-xl);
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-md);
 	margin-top: var(--space-lg);
 `
 
@@ -77,14 +85,33 @@ export const HeroCTA = styled.a`
 	}
 `
 
-export const NowLink = styled.a`
-	font-size: 0.9rem;
-	color: var(--color-text-muted);
-	text-decoration: none;
-	transition: color var(--transition-fast);
+export const HeroSecondaryCTA = styled(HeroCTA)`
+	background: transparent;
+	color: var(--color-text);
+	border: 1px solid var(--color-border);
 
 	&:hover {
+		background: transparent;
+		border-color: var(--color-accent);
 		color: var(--color-accent);
+	}
+`
+
+export const HelpIntro = styled.p`
+	color: var(--color-text-muted);
+	line-height: 1.7;
+	max-width: 680px;
+	margin-bottom: var(--space-md);
+`
+
+export const HelpList = styled.ul`
+	margin: 0 0 var(--space-md);
+	padding-left: 1.25rem;
+	max-width: 680px;
+	line-height: 1.7;
+
+	li + li {
+		margin-top: var(--space-xs, 0.25rem);
 	}
 `
 

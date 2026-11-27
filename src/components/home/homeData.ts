@@ -27,8 +27,7 @@ export const experiences: Experience[] = [
 		key: 'alfa',
 		company: 'Alfa Industries s.r.o.',
 		url: [
-			'https://digientities.web.app',
-			'https://hyperprostor.cz',
+			'https://hyper.alphai.cz/',
 			'https://magic-diary-ai.web.app',
 			'https://ai-content-optimizer.web.app',
 		],
@@ -87,6 +86,7 @@ export const skillGroups = [
 			{label: 'Next.js', icon: '/icons/nextjs.svg'},
 			{label: 'TypeScript', icon: '/icons/typescript.svg'},
 			{label: 'JavaScript', icon: '/icons/javascript.svg'},
+			{label: 'Python', icon: '/icons/python.svg'},
 			{label: 'Styled Components', icon: '/icons/styledcomponents.svg'},
 			{label: 'SCSS', icon: '/icons/sass.svg'},
 			{label: 'Node.js', icon: '/icons/nodejs.svg'},
@@ -104,6 +104,9 @@ export const skillGroups = [
 			{label: 'Insomnia', icon: '/icons/insomnia.svg'},
 			{label: 'Qase', icon: '/icons/qase.svg'},
 			{label: 'TestRail', icon: '/icons/testrail.svg'},
+			{label: 'Xray', icon: '/icons/xray.png'},
+			{label: 'Sentry', icon: '/icons/sentry.svg'},
+			{label: 'Grafana', icon: '/icons/grafana.svg'},
 		],
 	},
 	{

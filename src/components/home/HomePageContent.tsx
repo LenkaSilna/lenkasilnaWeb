@@ -41,13 +41,15 @@ import {
 	HeroCTA,
 	HeroEyebrow,
 	HeroMeta,
+	HeroSecondaryCTA,
+	HelpIntro,
+	HelpList,
 	HeroTagline,
 	LangFlag,
 	LangItem,
 	LangLevel,
 	LangList,
 	LangName,
-	NowLink,
 	PodcastEmbed,
 	PodcastGrid,
 	Section,
@@ -88,7 +90,7 @@ const HomePageContent = () => {
 		{
 			q: t('faq.q2'),
 			a: t('faq.a2'),
-			linkHref: '/contact',
+			linkHref: '#contact',
 			linkLabel: t('faq.a2.link'),
 		},
 	]
@@ -107,10 +109,22 @@ const HomePageContent = () => {
 					<strong>{t('about.subtitle')}</strong>
 				</HeroMeta>
 				<HeroActions>
-					<HeroCTA href="/contact">{t('hero.cta')}</HeroCTA>
-					<NowLink href="/now">{t('now.link')}</NowLink>
+					<HeroCTA href="#contact">{t('hero.cta')}</HeroCTA>
+					<HeroSecondaryCTA href="#help">
+						{t('hero.cta2')}
+					</HeroSecondaryCTA>
 				</HeroActions>
 			</Hero>
+
+			<Section id="help">
+				<SectionTitle>{t('help.title')}</SectionTitle>
+				<HelpIntro>{t('help.intro')}</HelpIntro>
+				<HelpList>
+					{[0, 1, 2, 3, 4].map((i) => (
+						<li key={i}>{t(`help.item${i}`)}</li>
+					))}
+				</HelpList>
+			</Section>
 
 			<Section id="experience">
 				<SectionTitle>{t('nav.experience')}</SectionTitle>

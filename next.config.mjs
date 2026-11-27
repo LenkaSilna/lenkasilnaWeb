@@ -17,6 +17,12 @@ const nextConfig = {
 	compiler: {
 		styledComponents: true,
 	},
+	async redirects() {
+		return [
+			{source: '/contact', destination: '/#contact', permanent: true},
+			{source: '/now', destination: '/', permanent: true},
+		]
+	},
 	async headers() {
 		return [
 			{

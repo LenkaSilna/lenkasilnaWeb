@@ -1,12 +1,45 @@
-# Lenka Silná — Frontend Engineer
+# Lenka Silná — QA Engineer
 
-Personal portfolio. Czech-based frontend engineer (Next.js, React, TypeScript).
+> QA Engineer with a background in frontend development and design. Connects technical quality, UX and AI testing. Specialises in AI-driven testing and LLM testing. Czech-based, available for freelance QA and testing projects (primarily remote).
 
-## What you can find here
-- Project portfolio
-- Contact info
-- About / CV
+Over five years in QA. Combines test automation (Playwright, Cypress), frontend development (React, Next.js, TypeScript) and a design background, so she looks at product quality from the user's point of view as well as the technical one.
+
+## Expertise
+- QA testing and test automation: Playwright, Cypress, TestCafe, Cucumber, Locust, SQL
+- AI and LLM testing, quality of conversational AI systems
+- Frontend development: React, Next.js, TypeScript, JavaScript, Python, Styled Components, SCSS, Node.js
+- DevOps and tooling: GitHub, GitLab, GitHub Actions, CircleCI, Docker, Postman, Insomnia, Qase, TestRail, Xray, Sentry, Grafana
+- Design: Figma, Adobe CC, Affinity
+
+## Current work
+- Contractor at Vocalls (Callminer), testing AI and LLM components
+
+## Available for freelance QA and testing
+Has capacity for freelance work, primarily remote. Specialises in software testing and QA. Services:
+- Freelance manual and exploratory testing
+- Fresh-eyes walkthrough of a product as a user (black-box testing), with a report of findings
+- Test automation help (Playwright, Cypress), from first tests to CI integration
+- Accessibility and usability testing from the end user's point of view
+- Testing of AI and LLM features
+
+Short-term and long-term engagements. Contact by email to get started.
+
+## Languages
+Czech, English, German, Spanish. Site available in all four (/, /cs/, /de/, /es/).
+
+## Pages
+- [Home — about, how I can help, experience, skills, education, FAQ](https://www.lenkasilna.cz/)
+- [Contact form](https://www.lenkasilna.cz/#contact)
+
+Every page can be requested as Markdown with the header `Accept: text/markdown`.
+
+## Elsewhere
+- [LinkedIn](https://www.linkedin.com/in/lenka-silna/)
+- [GitHub](https://github.com/LenkaSilna)
+- [sw-tester.cz](https://sw-tester.cz)
 
 ## Contact
 Email: lenka.barica@gmail.com
 Web: https://www.lenkasilna.cz
+
+Last updated: November 2026

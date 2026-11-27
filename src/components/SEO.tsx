@@ -39,7 +39,8 @@ const SEO: React.FC<SEOProps> = ({page}) => {
 		],
 		sameAs: [
 			'https://github.com/LenkaSilna',
-			'https://linkedin.com/in/LenkaSilna',
+			'https://www.linkedin.com/in/lenka-silna/',
+			'https://sw-tester.cz',
 		],
 	}
 
