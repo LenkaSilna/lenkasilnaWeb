@@ -1,78 +1,147 @@
 import type {NextApiRequest, NextApiResponse} from 'next'
-import en from '../../../../messages/en.json'
-import cs from '../../../../messages/cs.json'
-import de from '../../../../messages/de.json'
-import es from '../../../../messages/es.json'
-import {experiences, skillGroups} from '../../../components/home/homeData'
+import {
+	courses,
+	education,
+	experiences,
+	expertiseAreas,
+	faqEntries,
+	formatPeriod,
+	languageCodes,
+	podcasts,
+	pyconTalk,
+	toolCategories,
+} from '../../../components/home/homeData'
+import {publicLabProjects} from '../../../components/home/labData'
+import {
+	AUTHOR_NAME,
+	BOOKING_URL,
+	localeUrl,
+	PROFILE_LINKS,
+	swTesterUrl,
+} from '../../../data/site'
+import {toLocale, type Locale} from '../../../localization/locales'
+import {translator} from '../../../localization/translate'
 
-type Messages = Record<string, string>
+/** Markdown twin of the homepage: same sections, order and facts. */
+function homeMarkdown(locale: Locale): string {
+	const t = translator(locale)
 
-const messagesMap: Record<string, Messages> = {en, cs, de, es}
+	const areas = [
+		t('expertise.intro'),
+		...expertiseAreas.map((area) =>
+			[
+				`### ${t(`expertise.${area}.title`)}`,
+				area === 'ai'
+					? [
+							`- ${t('expertise.professionalExperience')}: ${t('expertise.ai.professional')}`,
+							`- ${t('expertise.ownExploration')}: ${t('expertise.ai.own')}`,
+						].join('\n')
+					: t(`expertise.${area}.text`),
+			].join('\n\n')
+		),
+		`### ${t('tools.title')}`,
+		toolCategories
+			.map(
+				({key, items}) =>
+					`- ${t(`tools.${key}`)}: ${items.map((i) => i.label).join(', ')}`
+			)
+			.join('\n'),
+	].join('\n\n')
 
-function homeMarkdown(t: Messages): string {
-	const visibleExperiences = experiences.filter((e) => !e.hidden)
-	const expLines = visibleExperiences
-		.map((e) => {
-			const role = t[`experience.${e.key}.role`] ?? ''
-			const period = t[`experience.${e.key}.period`] ?? ''
-			const desc = t[`experience.${e.key}.desc`] ?? ''
-			return `### ${role} — ${e.company} (${period})\n${desc}`
-		})
-		.join('\n\n')
-
-	const skillLines = skillGroups
-		.map(
-			({titleKey, items}) =>
-				`**${t[titleKey]}:** ${items.map((i) => i.label).join(', ')}`
+	const journey = experiences
+		.filter((item) => !item.hidden)
+		.map((item) =>
+			[
+				`### ${t(`experience.${item.key}.role`)} — ${item.organization} (${formatPeriod(item, t('experience.present'))})`,
+				t(`experience.${item.key}.context`),
+				t(`experience.${item.key}.contribution`),
+				`${t('experience.technologies')}: ${item.technologies.join(', ')}`,
+			].join('\n\n')
 		)
 		.join('\n\n')
 
-	const helpLines = [0, 1, 2, 3, 4]
-		.map((i) => `- ${t[`help.item${i}`]}`)
-		.join('\n')
+	const lab = publicLabProjects.length
+		? [
+				`## ${t('lab.title')}`,
+				...publicLabProjects.map(
+					(p) =>
+						`### ${p.title} (${t(`lab.status.${p.status}`)})\n\n${p.problem[locale]}\n\n${p.approach[locale]}`
+				),
+			].join('\n\n')
+		: ''
 
-	return `# ${t['hi']}
+	const talks = [
+		`- [${t('talks.pycon.title')}](${pyconTalk.url}) — ${t('talks.pycon.event')}, ${pyconTalk.date}`,
+		...podcasts.map(
+			(p) => `- [${p.title}](${p.url}) — ${t('talks.podcast')}, ${p.date}`
+		),
+		`- [${t('talks.articles')}](${swTesterUrl(locale, 'blog')})`,
+	].join('\n')
 
-${t['about.subtitle']}
-
-${t['about.intro']}
-
-> ${t['about.tagline']}
-
-## ${t['help.title']}
-
-${t['help.intro']}
-
-${helpLines}
-
-## ${t['nav.experience']}
-
-${expLines}
-
-## ${t['nav.skills']}
-
-${skillLines}
-
-## ${t['nav.education']}
-
-- Charles University in Prague — ${t['education.field.arts']}, ${t['education.degree.bc']}
-- Vaclav Hollar Art School — ${t['education.field.graphic']}, ${t['education.degree.maturita']}
-
-## ${t['nav.contact']}
-
-Web: https://www.lenkasilna.cz
-Email: lenka.barica@gmail.com
-`
+	return [
+		`# ${AUTHOR_NAME} — ${t('hero.role')}`,
+		`> ${t('hero.title')}`,
+		t('hero.intro'),
+		`## ${t('about.title')}`,
+		t('about.p1'),
+		t('about.p2'),
+		`## ${t('expertise.title')}`,
+		areas,
+		`## ${t('journey.title')}`,
+		journey,
+		lab,
+		`## ${t('talks.title')}`,
+		talks,
+		`## ${t('education.title')}`,
+		education
+			.map(
+				(e) =>
+					`- ${t(e.schoolKey)} — ${t(e.fieldKey)}, ${t(e.degreeKey)}`
+			)
+			.join('\n'),
+		`### ${t('courses.title')}`,
+		courses.map((c) => `- ${c.year}: ${t(`course.${c.key}`)}`).join('\n'),
+		`### ${t('education.languages')}`,
+		languageCodes
+			.map(
+				(l) =>
+					`- ${t(`languages.${l.code}`)}: ${l.level ?? t('languages.native')}`
+			)
+			.join('\n'),
+		`## ${t('faq.title')}`,
+		faqEntries
+			.map(({id, linkHref}) => {
+				const answer = t(`faq.a${id}`)
+				const link = linkHref
+					? ` [${t(`faq.a${id}.link`)}](${localeUrl(locale)}${linkHref})`
+					: ''
+				return `### ${t(`faq.q${id}`)}\n\n${answer}${link}`
+			})
+			.join('\n\n'),
+		`## ${t('services.title')}`,
+		`[${t('services.cta')}](${swTesterUrl(locale)})`,
+		`## ${t('contact.heading')}`,
+		t('contact.intro'),
+		[
+			`- Web: ${localeUrl(locale)}#contact`,
+			'- Email: lenka.barica@gmail.com',
+			`- LinkedIn: ${PROFILE_LINKS.linkedin}`,
+			`- GitHub: ${PROFILE_LINKS.github}`,
+			BOOKING_URL ? `- ${t('contact.booking')}: ${BOOKING_URL}` : '',
+		]
+			.filter(Boolean)
+			.join('\n'),
+	]
+		.filter(Boolean)
+		.join('\n\n')
+		.concat('\n')
 }
 
 export default function handler(req: NextApiRequest, res: NextApiResponse) {
-	const locale = (req.headers['x-md-locale'] as string) ?? 'en'
-	const t: Messages = messagesMap[locale] ?? messagesMap['en']
-
-	const content = homeMarkdown(t)
+	const locale = toLocale(req.headers['x-md-locale'] as string | undefined)
 
 	res.setHeader('Content-Type', 'text/markdown; charset=utf-8')
 	res.setHeader('Vary', 'Accept')
 	res.setHeader('Cache-Control', 'no-store')
-	res.status(200).send(content)
+	res.status(200).send(homeMarkdown(locale))
 }

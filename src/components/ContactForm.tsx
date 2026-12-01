@@ -25,18 +25,19 @@ const Label = styled.label`
 const fieldStyles = css`
 	width: 100%;
 	padding: var(--space-sm) var(--space-md);
-	border: 1px solid var(--color-border);
-	border-radius: var(--radius-sm);
-	background: var(--color-surface);
+	border: 1px solid var(--color-border-strong);
+	border-radius: 10px;
+	background: var(--color-bg);
 	color: var(--color-text);
 	font-size: 1rem;
 	font-family: inherit;
 	transition: border-color var(--transition-fast);
 	box-sizing: border-box;
 
-	&:focus {
-		outline: none;
+	&:focus-visible {
 		border-color: var(--color-accent);
+		outline: 2px solid var(--color-accent);
+		outline-offset: 1px;
 	}
 `
 
@@ -69,11 +70,13 @@ const SubmitButton = styled.button`
 	align-self: flex-start;
 	padding: var(--space-sm) var(--space-lg);
 	background: var(--color-accent);
-	color: #fff;
+	color: var(--color-on-accent);
 	border: none;
-	border-radius: var(--radius-sm);
+	border-radius: 999px;
+	min-height: 48px;
 	font-size: 1rem;
 	font-family: inherit;
+	font-weight: 550;
 	cursor: pointer;
 	transition: background var(--transition-fast);
 
@@ -87,10 +90,13 @@ const SubmitButton = styled.button`
 	}
 `
 
-const StatusMessage = styled.p<{$error?: boolean}>`
+const StatusMessage = styled.p.withConfig({
+	shouldForwardProp: (prop) => prop !== '$error',
+})<{$error?: boolean}>`
 	margin: 0;
 	font-size: 0.875rem;
-	color: ${({$error}) => ($error ? '#c0392b' : '#27ae60')};
+	color: ${({$error}) =>
+		$error ? 'var(--color-error)' : 'var(--color-success)'};
 `
 
 const ContactForm = () => {
@@ -149,6 +155,7 @@ const ContactForm = () => {
 					value={name}
 					onChange={(e) => setName(e.target.value)}
 					autoComplete="name"
+					maxLength={100}
 				/>
 			</Field>
 
@@ -175,6 +182,8 @@ const ContactForm = () => {
 					value={message}
 					onChange={(e) => setMessage(e.target.value)}
 					required
+					minLength={5}
+					maxLength={5000}
 				/>
 			</Field>
 

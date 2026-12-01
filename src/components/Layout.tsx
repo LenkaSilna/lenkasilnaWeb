@@ -1,7 +1,11 @@
 import React from 'react'
 import styled from 'styled-components'
 import {useTranslation} from '../localization'
+import {useLanguage} from '../context/useLanguage'
+import {CV_PATH, PROFILE_LINKS, swTesterUrl} from '../data/site'
+import {publicLabProjects} from './home/labData'
 import NavBar from './NavBar'
+import {LinkedInIcon} from './icons'
 import VersionBadge from './VersionBadge'
 
 interface LayoutProps {
@@ -12,6 +16,22 @@ const Container = styled.div`
 	display: flex;
 	flex-direction: column;
 	min-height: 100vh;
+`
+
+const SkipLink = styled.a`
+	position: absolute;
+	left: var(--space-md);
+	top: var(--space-sm);
+	z-index: 300;
+	padding: var(--space-sm) var(--space-md);
+	background: var(--color-accent);
+	color: var(--color-on-accent);
+	border-radius: var(--radius-sm);
+	transform: translateY(-200%);
+
+	&:focus {
+		transform: translateY(0);
+	}
 `
 
 const Content = styled.main`
@@ -41,6 +61,7 @@ const Footer = styled.footer`
 
 const FooterLinks = styled.div`
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
 	gap: var(--space-md);
 `
@@ -60,27 +81,35 @@ const FooterLink = styled.a`
 
 const Layout: React.FC<LayoutProps> = ({children}) => {
 	const {t} = useTranslation()
+	const {lang} = useLanguage()
 
 	const navLinks = [
 		{href: '/#about', label: t('nav.about')},
+		{href: '/#expertise', label: t('nav.expertise')},
 		{href: '/#experience', label: t('nav.experience')},
-		{href: '/#skills', label: t('nav.skills')},
+		...(publicLabProjects.length > 0
+			? [{href: '/#lab', label: t('nav.lab')}]
+			: []),
+		{href: '/#talks', label: t('nav.talks')},
 		{href: '/#contact', label: t('nav.contact')},
 	]
 
 	return (
 		<Container>
+			<SkipLink href="#main">{t('nav.skip')}</SkipLink>
 			<NavBar links={navLinks} />
-			<Content>{children}</Content>
+			<Content id="main" tabIndex={-1}>
+				{children}
+			</Content>
 			<Footer>
-				<span>
+				<span lang="cs">
 					© {new Date().getFullYear()} Lenka Silná · IČO 74243764 ·
 					Fyzická osoba zapsaná v živnostenském rejstříku, Městský
 					úřad Rakovník
 				</span>
 				<FooterLinks>
 					<FooterLink
-						href="https://sw-tester.cz"
+						href={swTesterUrl(lang)}
 						target="_blank"
 						rel="noopener noreferrer"
 					>
@@ -103,23 +132,15 @@ const Layout: React.FC<LayoutProps> = ({children}) => {
 						sw-tester.cz
 					</FooterLink>
 					<FooterLink
-						href="https://www.linkedin.com/in/lenka-silna/"
+						href={PROFILE_LINKS.linkedin}
 						target="_blank"
 						rel="noopener noreferrer"
 					>
-						<svg
-							width="16"
-							height="16"
-							viewBox="0 0 24 24"
-							fill="currentColor"
-							aria-hidden="true"
-						>
-							<path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-						</svg>
+						<LinkedInIcon />
 						LinkedIn
 					</FooterLink>
 					<FooterLink
-						href="https://github.com/LenkaSilna"
+						href={PROFILE_LINKS.github}
 						target="_blank"
 						rel="noopener noreferrer"
 					>
@@ -135,9 +156,9 @@ const Layout: React.FC<LayoutProps> = ({children}) => {
 						GitHub
 					</FooterLink>
 					<FooterLink
-						href="/cv/LS-CZ-QA-2026.pdf"
+						href={CV_PATH}
 						download
-						aria-label="Stáhnout CV"
+						aria-label={t('footer.cvLabel')}
 					>
 						<svg
 							width="16"
@@ -155,7 +176,7 @@ const Layout: React.FC<LayoutProps> = ({children}) => {
 							<line x1="12" y1="12" x2="12" y2="18" />
 							<polyline points="9 15 12 18 15 15" />
 						</svg>
-						CV
+						{t('footer.cv')}
 					</FooterLink>
 				</FooterLinks>
 			</Footer>

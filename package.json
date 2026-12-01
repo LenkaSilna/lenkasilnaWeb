@@ -1,14 +1,18 @@
 {
 	"name": "lenkasilnaweb",
 	"private": true,
-	"version": "0.0.8",
+	"version": "0.0.9",
 	"type": "module",
 	"scripts": {
 		"dev": "next dev",
 		"build": "next build",
 		"start": "next start",
 		"lint": "eslint .",
-		"lint:fix": "eslint . --fix"
+		"lint:fix": "eslint . --fix",
+		"typecheck": "tsc --noEmit",
+		"test": "playwright test",
+		"check:links": "node scripts/check-links.mjs",
+		"lighthouse": "node scripts/lighthouse.mjs"
 	},
 	"dependencies": {
 		"next": "^16.4.6",
@@ -19,7 +23,9 @@
 		"zod": "^4.6.7"
 	},
 	"devDependencies": {
+		"@axe-core/playwright": "^4.14.1",
 		"@eslint/js": "^9.39.5",
+		"@playwright/test": "^1.65.1",
 		"@types/node": "^22.20.5",
 		"@types/react": "^19.3.0",
 		"@types/react-dom": "^19.3.0",

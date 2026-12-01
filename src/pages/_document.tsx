@@ -6,6 +6,7 @@ import Document, {
 	DocumentContext,
 } from 'next/document'
 import {ServerStyleSheet} from 'styled-components'
+import {buildLanguageRedirectScript} from '../localization/languageDetection'
 
 class MyDocument extends Document {
 	static async getInitialProps(ctx: DocumentContext) {
@@ -36,8 +37,16 @@ class MyDocument extends Document {
 
 	render() {
 		return (
-			<Html lang="en" suppressHydrationWarning>
+			<Html
+				lang={this.props.__NEXT_DATA__.locale}
+				suppressHydrationWarning
+			>
 				<Head>
+					<script
+						dangerouslySetInnerHTML={{
+							__html: buildLanguageRedirectScript(),
+						}}
+					/>
 					<link
 						rel="icon"
 						href="/images/favicon.svg"
@@ -49,11 +58,11 @@ class MyDocument extends Document {
 						content="width=device-width, initial-scale=1.0"
 					/>
 					<meta name="theme-color" content="#242424" />
-					<script
+					{/* <script
 						defer
 						src="https://cloud.umami.is/script.js"
 						data-website-id="a179e40d-9c25-41bc-87b2-32755a09275a"
-					/>
+					/> */}
 				</Head>
 				<body>
 					<Main />

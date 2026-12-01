@@ -8,9 +8,19 @@
 	--color-accent: #0066cc;
 	--color-accent-hover: #004fa3;
 	--color-border: #e5e5e5;
+	--color-border-strong: #767676;
+	--color-on-accent: #ffffff;
+	--color-success: #1e7e45;
+	--color-error: #b3261e;
 
-	/* Typography */
+	/* Tinted band for section rhythm */
+	--color-tint: #f2f6fb;
+
+	/* Typography (system fonts only: nothing to download) */
 	--font-sans: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+	--font-serif:
+		'Iowan Old Style', 'Palatino Linotype', Palatino, ui-serif, Georgia,
+		serif;
 	--font-size-base: 1rem;
 	--line-height-base: 1.5;
 
@@ -42,12 +52,17 @@
 	--color-accent: #4d9fff;
 	--color-accent-hover: #7ab8ff;
 	--color-border: #333;
+	--color-border-strong: #8a8a8a;
+	--color-on-accent: #0b1a2b;
+	--color-success: #5fd08a;
+	--color-error: #ff8a80;
+	--color-tint: #20252d;
 }
 
 /* ─── Selection ─────────────────────────────────────────────── */
 ::selection {
 	background-color: var(--color-accent);
-	color: #ffffff;
+	color: var(--color-on-accent);
 }
 
 /* ─── Reset ─────────────────────────────────────────────────── */
@@ -73,4 +88,24 @@ body {
 	transition:
 		background-color var(--transition-base),
 		color var(--transition-base);
+}
+
+/* ─── Accessibility ─────────────────────────────────────────── */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input[type='checkbox']:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
 }

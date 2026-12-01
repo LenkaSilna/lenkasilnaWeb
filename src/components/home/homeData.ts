@@ -1,122 +1,285 @@
+export type EvidenceSource = 'cv' | 'website'
+
 export type Experience = {
+	/** Prefix of the translation keys `experience.<key>.*` */
 	key: string
-	company: string
-	url: string | string[] | null
+	organization: string
+	/** ISO-like `YYYY-MM`, or `YYYY` when only the year is verified */
+	start: string
+	/** `null` means the role is ongoing */
+	end: string | null
+	technologies: string[]
+	links: string[]
+	/** Where the facts come from. Not rendered. */
+	evidence: EvidenceSource[]
 	hidden?: boolean
 }
 
-export const LOCALE_MAP: Record<string, string> = {
-	cs: 'cs-CZ',
-	en: 'en-US',
-	de: 'de-DE',
-	es: 'es-ES',
-}
-
-export const experiences: Experience[] = [
+const experienceRecords: Experience[] = [
 	{
 		key: 'vocalls',
-		company: 'Vocalls (Callminer)',
-		url: 'https://callminer.com',
+		organization: 'Vocalls (Callminer)',
+		start: '2025-02',
+		end: null,
+		technologies: ['Playwright', 'Locust', 'SQL'],
+		links: ['https://callminer.com'],
+		evidence: ['cv', 'website'],
 	},
 	{
 		key: 'faktura',
-		company: 'FakturaOnline.cz',
-		url: 'https://www.fakturaonline.cz',
+		organization: 'FakturaOnline.cz',
+		start: '2023-03',
+		end: '2025-03',
+		technologies: ['Cypress', 'Percy', 'CircleCI'],
+		links: ['https://www.fakturaonline.cz'],
+		evidence: ['cv', 'website'],
 	},
 	{
 		key: 'alfa',
-		company: 'Alfa Industries s.r.o.',
-		url: [
+		organization: 'Alfa Industries s.r.o.',
+		start: '2023-04',
+		end: '2026-02',
+		technologies: [
+			'React',
+			'Vite',
+			'TypeScript',
+			'Styled Components',
+			'MUI',
+			'Formik',
+			'Firebase',
+		],
+		links: [
 			'https://hyper.alphai.cz/',
 			'https://magic-diary-ai.web.app',
 			'https://ai-content-optimizer.web.app',
 		],
+		evidence: ['cv', 'website'],
 	},
 	{
 		key: 'matchhype',
-		company: 'Matchhype.com',
-		url: 'https://matchhype.com',
+		organization: 'Matchhype.com',
+		start: '2023-05',
+		end: '2024-12',
+		technologies: ['React', 'MUI', 'REST API', 'Auth0'],
+		links: ['https://matchhype.com'],
+		evidence: ['cv', 'website'],
 	},
 	{
 		key: 'iguana',
-		company: 'Iguana Technology',
-		url: ['https://www.campiri.com/cs-cz', 'https://www.dokempu.cz'],
+		organization: 'Iguana Technology',
+		start: '2021-12',
+		end: '2024-05',
+		technologies: ['Playwright', 'GitLab CI/CD', 'Jira'],
+		links: ['https://www.campiri.com/cs-cz', 'https://www.dokempu.cz'],
+		evidence: ['cv', 'website'],
 	},
 	{
 		key: 'motionlab',
-		company: 'Motionlab.io',
-		url: 'https://motionlab.io',
+		organization: 'Motionlab.io',
+		start: '2021-06',
+		end: '2022-07',
+		technologies: [
+			'Next.js',
+			'TypeScript',
+			'Razor Pages',
+			'JavaScript',
+			'jQuery',
+			'ExtendScript',
+			'GitHub Actions',
+		],
+		links: ['https://motionlab.io'],
+		evidence: ['cv', 'website'],
 	},
 	{
 		key: 'czechinvest',
-		company: 'CzechInvest',
-		url: 'https://www.czechinvest.org',
+		organization: 'CzechInvest',
+		start: '2007-06',
+		end: '2021-03',
+		technologies: ['CMS'],
+		links: ['https://www.czechinvest.org'],
+		evidence: ['website'],
 		hidden: true,
 	},
 	{
 		key: 'kasten',
-		company: 'Kasten s.r.o.',
-		url: null,
+		organization: 'Kasten s.r.o.',
+		start: '2018',
+		end: '2018',
+		technologies: ['CMS'],
+		links: [],
+		evidence: ['cv', 'website'],
 		hidden: true,
 	},
 	{
 		key: 'grada',
-		company: 'Grada',
-		url: 'https://www.grada.cz',
+		organization: 'Grada',
+		start: '2022-02',
+		end: '2022-12',
+		technologies: ['Adobe InDesign', 'EPUB', 'HTML', 'CSS'],
+		links: ['https://www.grada.cz'],
+		evidence: ['cv', 'website'],
 		hidden: true,
 	},
 ]
 
-export const skillGroups = [
+/** Newest first: ongoing roles, then by end date, then by start date. */
+const byRecency = (a: Experience, b: Experience) =>
+	(b.end ?? '9999').localeCompare(a.end ?? '9999') ||
+	b.start.localeCompare(a.start)
+
+export const experiences = [...experienceRecords].sort(byRecency)
+
+export const hasHiddenExperiences = experiences.some(
+	(experience) => experience.hidden
+)
+
+const formatMonth = (value: string) => value.split('-').reverse().join('/')
+
+export const formatPeriod = (
+	{start, end}: Pick<Experience, 'start' | 'end'>,
+	presentLabel: string
+): string => {
+	if (start === end) return formatMonth(start)
+	return `${formatMonth(start)}–${end ? formatMonth(end) : presentLabel}`
+}
+
+export const expertiseAreas = ['quality', 'frontend', 'ai'] as const
+
+export type Technology = {label: string; icon: string}
+
+const tech = (label: string, file: string): Technology => ({
+	label,
+	icon: `/icons/${file}`,
+})
+
+type ToolCategory = {
+	/** Translation key suffix: `tools.<key>` */
+	key: string
+	items: Technology[]
+}
+
+/** The verified stack, grouped by purpose. */
+export const toolCategories: ToolCategory[] = [
 	{
-		titleKey: 'skills.testing',
+		key: 'automation',
 		items: [
-			{label: 'Playwright', icon: '/icons/playwright.svg'},
-			{label: 'Cypress', icon: '/icons/cypress.svg'},
-			{label: 'TestCafe', icon: '/icons/testcafe.svg'},
-			{label: 'Cucumber', icon: '/icons/cucumber.svg'},
-			{label: 'Locust', icon: '/icons/locust.svg'},
-			{label: 'SQL', icon: '/icons/sql.svg'},
+			tech('Playwright', 'playwright.svg'),
+			tech('Cypress', 'cypress.svg'),
+			tech('TestCafe', 'testcafe.svg'),
+			tech('Cucumber', 'cucumber.svg'),
+			tech('Locust', 'locust.svg'),
 		],
 	},
 	{
-		titleKey: 'skills.development',
+		key: 'data',
 		items: [
-			{label: 'React', icon: '/icons/react.svg'},
-			{label: 'Next.js', icon: '/icons/nextjs.svg'},
-			{label: 'TypeScript', icon: '/icons/typescript.svg'},
-			{label: 'JavaScript', icon: '/icons/javascript.svg'},
-			{label: 'Python', icon: '/icons/python.svg'},
-			{label: 'Styled Components', icon: '/icons/styledcomponents.svg'},
-			{label: 'SCSS', icon: '/icons/sass.svg'},
-			{label: 'Node.js', icon: '/icons/nodejs.svg'},
+			tech('Postman', 'postman.svg'),
+			tech('Insomnia', 'insomnia.svg'),
+			tech('SQL', 'sql.svg'),
 		],
 	},
 	{
-		titleKey: 'skills.devops',
+		key: 'management',
 		items: [
-			{label: 'GitHub', icon: '/icons/github.svg'},
-			{label: 'GitLab', icon: '/icons/gitlab.svg'},
-			{label: 'GitHub Actions', icon: '/icons/githubactions.svg'},
-			{label: 'CircleCI', icon: '/icons/circleci.svg'},
-			{label: 'Docker', icon: '/icons/docker.svg'},
-			{label: 'Postman', icon: '/icons/postman.svg'},
-			{label: 'Insomnia', icon: '/icons/insomnia.svg'},
-			{label: 'Qase', icon: '/icons/qase.svg'},
-			{label: 'TestRail', icon: '/icons/testrail.svg'},
-			{label: 'Xray', icon: '/icons/xray.png'},
-			{label: 'Sentry', icon: '/icons/sentry.svg'},
-			{label: 'Grafana', icon: '/icons/grafana.svg'},
+			tech('Qase', 'qase.svg'),
+			tech('TestRail', 'testrail.svg'),
+			tech('Xray', 'xray.png'),
 		],
 	},
 	{
-		titleKey: 'skills.design',
+		key: 'monitoring',
+		items: [tech('Sentry', 'sentry.svg'), tech('Grafana', 'grafana.svg')],
+	},
+	{
+		key: 'delivery',
 		items: [
-			{label: 'Figma', icon: '/icons/figma.svg'},
-			{label: 'Adobe CC', icon: '/icons/adobecc.svg'},
-			{label: 'Affinity', icon: '/icons/affinity.svg'},
+			tech('GitHub', 'github.svg'),
+			tech('GitLab', 'gitlab.svg'),
+			tech('GitHub Actions', 'githubactions.svg'),
+			tech('CircleCI', 'circleci.svg'),
+			tech('Docker', 'docker.svg'),
 		],
 	},
+	{
+		key: 'languages',
+		items: [
+			tech('TypeScript', 'typescript.svg'),
+			tech('JavaScript', 'javascript.svg'),
+			tech('Python', 'python.svg'),
+		],
+	},
+	{
+		key: 'frontend',
+		items: [
+			tech('React', 'react.svg'),
+			tech('Next.js', 'nextjs.svg'),
+			tech('Node.js', 'nodejs.svg'),
+			tech('Styled Components', 'styledcomponents.svg'),
+			tech('SCSS', 'sass.svg'),
+		],
+	},
+	{
+		key: 'design',
+		items: [
+			tech('Figma', 'figma.svg'),
+			tech('Adobe CC', 'adobecc.svg'),
+			tech('Affinity', 'affinity.svg'),
+		],
+	},
+]
+
+export type Talk = {
+	id: string
+	kind: 'talk' | 'podcast'
+	/** Verified date of the event or episode release */
+	date: string
+	/** Spoken language */
+	language: 'cs' | 'sk'
+	url: string
+	/** Original title of a podcast episode (not translated) */
+	title?: string
+	embedUrl?: string
+}
+
+export const pyconTalk: Talk = {
+	id: 'pycon',
+	kind: 'talk',
+	date: '2023-09-15',
+	language: 'cs',
+	url: 'https://cz.pycon.org/2023/program/talks/78/',
+}
+
+const podcast = (
+	id: string,
+	episode: string,
+	date: string,
+	language: Talk['language'],
+	title: string
+): Talk => ({
+	id,
+	kind: 'podcast',
+	date,
+	language,
+	title,
+	url: `https://open.spotify.com/episode/${episode}`,
+	embedUrl: `https://open.spotify.com/embed/episode/${episode}?utm_source=generator`,
+})
+
+export const podcasts: Talk[] = [
+	podcast(
+		'dev-stories',
+		'6jx2qv04B5CrShN91Alhv5',
+		'2024-01-24',
+		'cs',
+		'Dev Stories (#10): Lenka Silná (Motionlab) - Balancování mezi programováním a čtyřmi dětmi'
+	),
+	podcast(
+		'dolezite-je-vydrzat',
+		'5UdfhGbyFIfy7dGb8wySLg',
+		'2023-09-04',
+		'sk',
+		'19. Lenka Silná: Dôležité je vydržať'
+	),
 ]
 
 export const education = [
@@ -135,6 +298,8 @@ export const education = [
 ]
 
 export const languageCodes = [
+	/** `level: null` marks the native language */
+	{code: 'cs', level: null, flag: '🇨🇿'},
 	{code: 'en', level: 'B2', flag: '🇬🇧'},
 	{code: 'es', level: 'A2', flag: '🇪🇸'},
 	{code: 'de', level: 'A1', flag: '🇩🇪'},
@@ -147,15 +312,20 @@ export const courses = [
 	{key: 'czechitas-web', year: '2021', url: 'https://jaknafrontend.cz'},
 	{key: 'czechitas-testing', year: '2021', url: null},
 	{key: 'czechitas-auto', year: '2021', url: null},
-	{key: 'czechitas-koderk\u0430', year: '2020', url: null},
 	{key: 'czechitas-data', year: '2021', url: null},
 	{key: 'czechitas-python', year: '2021', url: null},
 	{key: 'google-ux', year: '2021', url: null},
 	{key: 'google-support', year: '2021', url: null},
 	{key: 'rpa', year: '2021', url: null},
+	{key: 'czechitas-koderka', year: '2020', url: null},
 	{key: 'holky', year: '2020', url: null},
 ]
 
-export const hasHiddenExperiences = experiences.some(
-	(experience) => experience.hidden
-)
+export const faqEntries: {id: number; linkHref?: string}[] = [
+	{id: 0},
+	{id: 1, linkHref: '#tools'},
+	{id: 2, linkHref: '#contact'},
+	{id: 3},
+	{id: 4},
+	{id: 5},
+]

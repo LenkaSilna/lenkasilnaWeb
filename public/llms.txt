@@ -1,20 +1,42 @@
-# Lenka Silná — QA Engineer
+# Lenka Silná — Independent Software Quality Engineer
 
-> QA Engineer with a background in frontend development and design. Connects technical quality, UX and AI testing. Specialises in AI-driven testing and LLM testing. Czech-based, available for freelance QA and testing projects (primarily remote).
+> Personal professional portfolio of Lenka Silná. Quality assurance is the main specialization, backed by experience in design and frontend development, with AI and own digital projects as areas of practice and exploration.
 
-Over five years in QA. Combines test automation (Playwright, Cypress), frontend development (React, Next.js, TypeScript) and a design background, so she looks at product quality from the user's point of view as well as the technical one.
+I look at digital products from the perspectives of users, developers and testers, connecting usability, technical behaviour and risk.
 
-## Expertise
-- QA testing and test automation: Playwright, Cypress, TestCafe, Cucumber, Locust, SQL
-- AI and LLM testing, quality of conversational AI systems
-- Frontend development: React, Next.js, TypeScript, JavaScript, Python, Styled Components, SCSS, Node.js
-- DevOps and tooling: GitHub, GitLab, GitHub Actions, CircleCI, Docker, Postman, Insomnia, Qase, TestRail, Xray, Sentry, Grafana
+## Areas of expertise
+
+Quality is the main specialisation. Frontend, design and AI shape how it is practised.
+
+### Software Quality Engineering (main specialisation)
+Finding the risks that matter and testing the journeys people depend on, manually and with Playwright or Cypress, including APIs, data and load.
+
+### Frontend & UX
+Experience building interfaces helps to trace where a bug comes from and discuss it with developers. A graphic design background adds attention to detail.
+
+### AI & Emerging Technologies
+- Professional experience: manual and automated testing of AI applications, RAG and LLM components
+- Own experiments: LLM and RAG integration, workflow automation with n8n and building applications that use AI
+
+## Technology & Tools
+- Test automation and performance: Playwright, Cypress, TestCafe, Cucumber, Locust
+- API and data: Postman, Insomnia, SQL
+- Test management: Qase, TestRail, Xray
+- Monitoring: Sentry, Grafana
+- CI/CD and version control: GitHub, GitLab, GitHub Actions, CircleCI, Docker
+- Programming languages: TypeScript, JavaScript, Python
+- Frontend development: React, Next.js, Node.js, Styled Components, SCSS
 - Design: Figma, Adobe CC, Affinity
 
-## Current work
-- Contractor at Vocalls (Callminer), testing AI and LLM components
+## Professional journey
+- QA Engineer, Vocalls (Callminer), 02/2025–present
+- Frontend Developer, Alfa Industries s.r.o., 04/2023–02/2026
+- QA Engineer, FakturaOnline.cz, 03/2023–03/2025
+- Frontend Developer, Matchhype.com, 05/2023–12/2024
+- QA Engineer, Iguana Technology, 12/2021–05/2024
+- Frontend Developer, Motionlab.io, 06/2021–07/2022
 
-## Available for freelance QA and testing
+### Available for freelance QA and testing
 Has capacity for freelance work, primarily remote. Specialises in software testing and QA. Services:
 - Freelance manual and exploratory testing
 - Fresh-eyes walkthrough of a product as a user (black-box testing), with a report of findings
@@ -25,18 +47,22 @@ Has capacity for freelance work, primarily remote. Specialises in software testi
 Short-term and long-term engagements. Contact by email to get started.
 
 ## Languages
-Czech, English, German, Spanish. Site available in all four (/, /cs/, /de/, /es/).
+Czech (native), English B2, Spanish A2, German A1. The website is available in English (/), Czech (/cs/), German (/de/) and Spanish (/es/).
+
+## Collaboration
+Open to meaningful professional opportunities, long-term and short-term engagements, partnerships and conversations about technology.
+
+For QA services, tools and specialist articles see [sw-tester.cz](https://sw-tester.cz/).
 
 ## Pages
-- [Home — about, how I can help, experience, skills, education, FAQ](https://www.lenkasilna.cz/)
+- [Home](https://www.lenkasilna.cz/)
 - [Contact form](https://www.lenkasilna.cz/#contact)
 
-Every page can be requested as Markdown with the header `Accept: text/markdown`.
+The homepage can be requested as Markdown with the header `Accept: text/markdown`.
 
 ## Elsewhere
 - [LinkedIn](https://www.linkedin.com/in/lenka-silna/)
 - [GitHub](https://github.com/LenkaSilna)
-- [sw-tester.cz](https://sw-tester.cz)
 
 ## Contact
 Email: lenka.barica@gmail.com

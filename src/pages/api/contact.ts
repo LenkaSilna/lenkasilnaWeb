@@ -35,13 +35,14 @@ export default async function handler(
 		req.socket.remoteAddress ??
 		'unknown'
 
-	if (isRateLimited(ip)) {
-		return res.status(429).json({error: 'Too many requests'})
-	}
-
 	const parsed = schema.safeParse(req.body)
 	if (!parsed.success) {
 		return res.status(400).json({error: 'Invalid input'})
+	}
+
+	// Checked after validation: a rejected message must not block the retry.
+	if (isRateLimited(ip)) {
+		return res.status(429).json({error: 'Too many requests'})
 	}
 
 	const {name, email, message} = parsed.data

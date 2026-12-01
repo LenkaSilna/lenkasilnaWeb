@@ -1,21 +1,16 @@
 import {NextResponse} from 'next/server'
 import type {NextRequest} from 'next/server'
 
-function parsePage(pathname: string): string {
-	const clean = pathname.replace(/\/$/, '') || '/'
-	return clean === '/' ? 'home' : clean.replace(/^\//, '')
-}
-
 export function proxy(request: NextRequest) {
 	const {pathname, locale} = request.nextUrl
 	const accept = request.headers.get('accept') ?? ''
-	if (!accept.includes('text/markdown') || pathname.startsWith('/api/'))
+	// The homepage is the only page. Everything else (files, 404s, API routes)
+	// must keep its own response. `pathname` has the locale prefix stripped.
+	if (!accept.includes('text/markdown') || pathname !== '/')
 		return NextResponse.next()
 
-	const page = parsePage(pathname)
 	const headers = new Headers(request.headers)
-	headers.set('x-md-page', page)
-	headers.set('x-md-locale', locale ?? 'en')
+	headers.set('x-md-locale', locale || 'en')
 	const url = request.nextUrl.clone()
 	url.pathname = '/api/md/handle'
 	url.search = ''

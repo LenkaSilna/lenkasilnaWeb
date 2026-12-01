@@ -3,7 +3,12 @@ import {ThemeContext, Theme} from './theme-context'
 
 const resolveTheme = (): Theme => {
 	if (typeof window === 'undefined') return 'light'
-	const saved = localStorage.getItem('theme') as Theme | null
+	let saved: string | null = null
+	try {
+		saved = localStorage.getItem('theme')
+	} catch {
+		/* storage blocked: follow the system preference */
+	}
 	if (saved === 'light' || saved === 'dark') return saved
 	return window.matchMedia('(prefers-color-scheme: dark)').matches
 		? 'dark'
@@ -12,7 +17,11 @@ const resolveTheme = (): Theme => {
 
 const applyTheme = (t: Theme) => {
 	document.documentElement.setAttribute('data-theme', t)
-	localStorage.setItem('theme', t)
+	try {
+		localStorage.setItem('theme', t)
+	} catch {
+		/* storage blocked: the theme applies to this visit only */
+	}
 }
 
 export const ThemeProvider = ({children}: {children: ReactNode}) => {

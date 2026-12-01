@@ -7,7 +7,18 @@ import prettierConfig from 'eslint-config-prettier'
 import prettier from 'eslint-plugin-prettier'
 
 export default tseslint.config(
-	{ignores: ['dist', 'node_modules', '.next', '*.cjs', 'next-env.d.ts']},
+	{
+		ignores: [
+			'dist',
+			'node_modules',
+			'.next',
+			'playwright-report',
+			'test-results',
+			'reports',
+			'*.cjs',
+			'next-env.d.ts',
+		],
+	},
 	{
 		extends: [
 			js.configs.recommended,
@@ -33,5 +44,10 @@ export default tseslint.config(
 			],
 			'prettier/prettier': 'error',
 		},
+	},
+	{
+		// Playwright fixtures call `use`, which is not a React hook.
+		files: ['tests/**/*.ts'],
+		rules: {'react-hooks/rules-of-hooks': 'off'},
 	}
 )

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import styled from 'styled-components'
 import {useLanguage} from '../context/useLanguage'
 import {useTheme} from '../context/useTheme'
+import {useTranslation} from '../localization'
 import {LocalizationLanguages} from '../types/enums'
 
 /* ─── Types ─────────────────────────────────────────────────── */
@@ -24,6 +25,11 @@ const Wrapper = styled.nav.withConfig({
 	box-shadow: var(--nav-shadow);
 	transform: translateY(${({$visible}) => ($visible ? '0' : '-100%')});
 	transition: transform var(--transition-base);
+
+	/* Never hide the bar while a keyboard user is inside it */
+	&:has(:focus-visible) {
+		transform: translateY(0);
+	}
 `
 
 const TopRow = styled.div`
@@ -135,12 +141,12 @@ const HamburgerBtn = styled.button.withConfig({
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
-	width: 22px;
-	height: 16px;
+	width: 32px;
+	height: 32px;
 	background: none;
 	border: none;
 	cursor: pointer;
-	padding: 0;
+	padding: 8px 5px;
 	color: inherit;
 
 	@media (min-width: 768px) {
@@ -253,6 +259,9 @@ const LANGS: {code: LocalizationLanguages; label: string; fullName: string}[] =
 		{code: LocalizationLanguages.es, label: 'ES', fullName: 'Español'},
 	]
 
+/** Distance from the top of the window, in px, that reveals the hidden bar */
+const REVEAL_ZONE = 24
+
 /* ─── Component ─────────────────────────────────────────────── */
 interface NavBarProps {
 	title?: string
@@ -262,9 +271,11 @@ interface NavBarProps {
 const NavBar: React.FC<NavBarProps> = ({title, links = []}) => {
 	const [isOpen, setIsOpen] = useState(false)
 	const [visible, setVisible] = useState(true)
+	const [hovered, setHovered] = useState(false)
 	const lastScrollY = useRef(0)
 	const {lang, setLang} = useLanguage()
 	const {theme, toggleTheme} = useTheme()
+	const {t} = useTranslation()
 	const wrapperRef = useRef<HTMLElement>(null)
 	const hamburgerRef = useRef<HTMLButtonElement>(null)
 
@@ -285,6 +296,18 @@ const NavBar: React.FC<NavBarProps> = ({title, links = []}) => {
 		}
 		window.addEventListener('scroll', onScroll, {passive: true})
 		return () => window.removeEventListener('scroll', onScroll)
+	}, [])
+
+	// Reaching for the top edge reveals the bar; it stays while the pointer is
+	// over it and follows the scroll direction again afterwards.
+	useEffect(() => {
+		const onPointerMove = (e: PointerEvent) => {
+			if (e.pointerType !== 'mouse') return
+			const bar = wrapperRef.current?.offsetHeight ?? 0
+			setHovered((was) => e.clientY <= (was ? bar : REVEAL_ZONE))
+		}
+		window.addEventListener('pointermove', onPointerMove, {passive: true})
+		return () => window.removeEventListener('pointermove', onPointerMove)
 	}, [])
 
 	useEffect(() => {
@@ -317,7 +340,7 @@ const NavBar: React.FC<NavBarProps> = ({title, links = []}) => {
 				close()
 			}}
 			aria-pressed={lang === code}
-			aria-label={fullName}
+			aria-label={`${label} – ${fullName}`}
 			lang={code}
 		>
 			{label}
@@ -327,8 +350,8 @@ const NavBar: React.FC<NavBarProps> = ({title, links = []}) => {
 	return (
 		<Wrapper
 			ref={wrapperRef}
-			$visible={visible || isOpen}
-			aria-label="Main navigation"
+			$visible={visible || hovered || isOpen}
+			aria-label={t('nav.main')}
 		>
 			<TopRow>
 				{title && <Title>{title}</Title>}
@@ -344,7 +367,7 @@ const NavBar: React.FC<NavBarProps> = ({title, links = []}) => {
 						</DesktopLinks>
 					)}
 
-					<DesktopLang role="group" aria-label="Language selection">
+					<DesktopLang role="group" aria-label={t('nav.language')}>
 						{langButtons}
 					</DesktopLang>
 
@@ -352,8 +375,8 @@ const NavBar: React.FC<NavBarProps> = ({title, links = []}) => {
 						onClick={toggleTheme}
 						aria-label={
 							theme === 'light'
-								? 'Switch to dark mode'
-								: 'Switch to light mode'
+								? t('nav.themeDark')
+								: t('nav.themeLight')
 						}
 					>
 						{theme === 'light' ? '☾' : '☀'}
@@ -365,7 +388,9 @@ const NavBar: React.FC<NavBarProps> = ({title, links = []}) => {
 						onClick={() => setIsOpen((v) => !v)}
 						aria-expanded={isOpen}
 						aria-controls="mobile-menu"
-						aria-label={isOpen ? 'Close menu' : 'Open menu'}
+						aria-label={
+							isOpen ? t('nav.closeMenu') : t('nav.openMenu')
+						}
 					>
 						<Line $pos="top" $isOpen={isOpen} />
 						<Line $pos="mid" $isOpen={isOpen} />
@@ -374,18 +399,14 @@ const NavBar: React.FC<NavBarProps> = ({title, links = []}) => {
 				</Actions>
 			</TopRow>
 
-			<MobilePanel
-				id="mobile-menu"
-				$isOpen={isOpen}
-				aria-hidden={!isOpen}
-			>
+			<MobilePanel id="mobile-menu" $isOpen={isOpen} inert={!isOpen}>
 				<PanelInner>
 					<PanelContent>
 						<div>
-							<SectionLabel>Language</SectionLabel>
+							<SectionLabel>{t('nav.language')}</SectionLabel>
 							<MobileLangGroup
 								role="group"
-								aria-label="Language selection"
+								aria-label={t('nav.language')}
 							>
 								{langButtons}
 							</MobileLangGroup>
@@ -393,7 +414,9 @@ const NavBar: React.FC<NavBarProps> = ({title, links = []}) => {
 
 						{links.length > 0 && (
 							<div>
-								<SectionLabel>Navigation</SectionLabel>
+								<SectionLabel>
+									{t('nav.navigation')}
+								</SectionLabel>
 								<MobileNavLinks>
 									{links.map(({href, label}) => (
 										<MobileNavAnchor

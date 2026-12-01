@@ -1,48 +1,32 @@
 {
 	"home": {
 		"cs": {
-			"title": "Lenka Silná | QA Engineer propojující technickou kvalitu, UX a AI testing",
-			"description": "Osobní web Lenky Silné. QA Engineer propojující technickou kvalitu, UX a AI testing. Zkušenosti s automatizací testů, frontendem a kvalitou produktů.",
-			"keywords": "QA engineer, automatizace testů, Playwright, Cypress, testování softwaru, LLM testování, frontend developer, Lenka Silná",
-			"ogTitle": "Lenka Silná | QA Engineer propojující technickou kvalitu, UX a AI testing",
-			"ogDescription": "Osobní web Lenky Silné zaměřený na technickou kvalitu, UX, AI testing a automatizaci testů.",
+			"title": "Lenka Silná | Specialistka na kvalitu softwaru",
+			"description": "Profesní portfolio Lenky Silné: softwarová kvalita, automatizace testů, frontendový vývoj a vlastní digitální projekty.",
+			"keywords": "Lenka Silná, kvalita softwaru, automatizace testů, Playwright, Cypress, frontendový vývoj, UX, AI",
 			"ogImage": "/images/og-home-cs.jpg",
-			"twitterTitle": "Lenka Silná | QA Engineer propojující technickou kvalitu, UX a AI testing",
-			"twitterDescription": "Osobní web Lenky Silné zaměřený na technickou kvalitu, UX, AI testing a automatizaci testů.",
-			"twitterImage": "/images/og-home-cs.jpg"
+			"ogImageAlt": "Lenka Silná – Různé perspektivy. Lepší produkty."
 		},
 		"en": {
-			"title": "Lenka Silná | QA Engineer connecting technical quality, UX, and AI testing",
-			"description": "Personal website of Lenka Silná. QA Engineer connecting technical quality, UX, and AI testing, with experience in test automation, frontend development, and product quality.",
-			"keywords": "QA engineer, test automation, Playwright, Cypress, software testing, LLM testing, frontend developer, Lenka Silná",
-			"ogTitle": "Lenka Silná | QA Engineer connecting technical quality, UX, and AI testing",
-			"ogDescription": "Personal website of Lenka Silná focused on technical quality, UX, AI testing, and test automation.",
+			"title": "Lenka Silná | Independent Software Quality Engineer",
+			"description": "Explore Lenka Silná’s professional experience in software quality, test automation, frontend development and independent digital projects.",
+			"keywords": "Lenka Silná, software quality engineer, test automation, Playwright, Cypress, frontend development, UX, AI",
 			"ogImage": "/images/og-home-en.jpg",
-			"twitterTitle": "Lenka Silná | QA Engineer connecting technical quality, UX, and AI testing",
-			"twitterDescription": "Personal website of Lenka Silná focused on technical quality, UX, AI testing, and test automation.",
-			"twitterImage": "/images/og-home-en.jpg"
+			"ogImageAlt": "Lenka Silná – Different perspectives. Better products."
 		},
 		"de": {
-			"title": "Lenka Silná | QA-Ingenieurin für technische Qualität, UX und AI-Testing",
-			"description": "Persönliche Website von Lenka Silná. QA-Ingenieurin, die technische Qualität, UX und AI-Testing verbindet, mit Erfahrung in Testautomatisierung, Frontend-Entwicklung und Produktqualität.",
-			"keywords": "QA-Ingenieurin, Testautomatisierung, Playwright, Cypress, Softwaretesting, LLM-Testing, Frontend-Entwicklerin, Lenka Silná",
-			"ogTitle": "Lenka Silná | QA-Ingenieurin für technische Qualität, UX und AI-Testing",
-			"ogDescription": "Persönliche Website von Lenka Silná mit Fokus auf technische Qualität, UX, AI-Testing und Testautomatisierung.",
+			"title": "Lenka Silná | Unabhängige Software Quality Engineer",
+			"description": "Berufliches Portfolio von Lenka Silná: Softwarequalität, Testautomatisierung, Frontend-Entwicklung und eigene digitale Projekte.",
+			"keywords": "Lenka Silná, Softwarequalität, Testautomatisierung, Playwright, Cypress, Frontend-Entwicklung, UX, KI",
 			"ogImage": "/images/og-home-de.jpg",
-			"twitterTitle": "Lenka Silná | QA-Ingenieurin für technische Qualität, UX und AI-Testing",
-			"twitterDescription": "Persönliche Website von Lenka Silná mit Fokus auf technische Qualität, UX, AI-Testing und Testautomatisierung.",
-			"twitterImage": "/images/og-home-de.jpg"
+			"ogImageAlt": "Lenka Silná – Verschiedene Perspektiven. Bessere Produkte."
 		},
 		"es": {
-			"title": "Lenka Silná | QA Engineer que conecta calidad técnica, UX y AI testing",
-			"description": "Sitio personal de Lenka Silná. QA Engineer que conecta calidad técnica, UX y AI testing, con experiencia en automatización de pruebas, desarrollo frontend y calidad de producto.",
-			"keywords": "QA engineer, automatización de pruebas, Playwright, Cypress, testing de software, LLM testing, desarrolladora frontend, Lenka Silná",
-			"ogTitle": "Lenka Silná | QA Engineer que conecta calidad técnica, UX y AI testing",
-			"ogDescription": "Sitio personal de Lenka Silná centrado en calidad técnica, UX, AI testing y automatización de pruebas.",
+			"title": "Lenka Silná | Ingeniera independiente de calidad de software",
+			"description": "Portfolio profesional de Lenka Silná: calidad del software, automatización de pruebas, desarrollo frontend y proyectos digitales propios.",
+			"keywords": "Lenka Silná, calidad de software, automatización de pruebas, Playwright, Cypress, desarrollo frontend, UX, IA",
 			"ogImage": "/images/og-home-esp.jpg",
-			"twitterTitle": "Lenka Silná | QA Engineer que conecta calidad técnica, UX y AI testing",
-			"twitterDescription": "Sitio personal de Lenka Silná centrado en calidad técnica, UX, AI testing y automatización de pruebas.",
-			"twitterImage": "/images/og-home-esp.jpg"
+			"ogImageAlt": "Lenka Silná – Distintas perspectivas. Mejores productos."
 		}
 	}
 }
