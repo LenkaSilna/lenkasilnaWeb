@@ -282,6 +282,11 @@ export const podcasts: Talk[] = [
 	),
 ]
 
+/** The talk and the podcast episodes in one list, newest first. */
+export const talkEntries: Talk[] = [pyconTalk, ...podcasts].sort((a, b) =>
+	b.date.localeCompare(a.date)
+)
+
 export const education = [
 	{
 		schoolKey: 'education.school.charles',

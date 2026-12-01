@@ -1,23 +1,100 @@
+import type {ReactNode} from 'react'
 import {useLanguage} from '../../context/useLanguage'
 import {swTesterUrl} from '../../data/site'
 import {useTranslation} from '../../localization'
 import {Body, DisplayTitle, EditorialSection, Lead} from './editorialStyles'
-import {podcasts, pyconTalk} from './homeData'
-import {Anchor, TextLink} from './homeStyles'
+import {talkEntries, type Talk} from './homeData'
+import {Anchor} from './homeStyles'
 import SectionKicker from './SectionKicker'
-import {
-	Articles,
-	Episode,
-	Episodes,
-	Feature,
-	FeatureDate,
-	Meta,
-	Player,
-} from './talksStyles'
+import {Aside, Entries, Entry, Meta, Player} from './talksStyles'
+
+type RowProps = {
+	/** Target of an older link to this entry */
+	anchor?: string
+	kind: string
+	/** Publications without a single date leave it out */
+	date?: {value: string; label: string}
+	title: string
+	titleLang?: string
+	linkLabel?: string
+	href: string
+	meta: string
+	children?: ReactNode
+}
+
+/** Talks, podcasts and publications share one layout. */
+const Row = ({
+	anchor,
+	kind,
+	date,
+	title,
+	titleLang,
+	linkLabel,
+	href,
+	meta,
+	children,
+}: RowProps) => (
+	<>
+		<Aside>
+			{anchor && <Anchor id={anchor} />}
+			<span>{kind}</span>
+			{date && <time dateTime={date.value}>{date.label}</time>}
+		</Aside>
+		<div>
+			<h3>
+				<a
+					href={href}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={linkLabel}
+				>
+					<span lang={titleLang}>{title}</span>{' '}
+					<span aria-hidden="true">↗</span>
+				</a>
+			</h3>
+			<Meta>{meta}</Meta>
+			{children}
+		</div>
+	</>
+)
 
 const Talks = ({index}: {index: number}) => {
 	const {t} = useTranslation()
 	const {lang} = useLanguage()
+	const firstPodcast = talkEntries.find((e) => e.kind === 'podcast')
+
+	const row = (entry: Talk) => {
+		const isTalk = entry.kind === 'talk'
+		const language = t(`talks.language.${entry.language}`)
+
+		return (
+			<Row
+				anchor={entry === firstPodcast ? 'podcast' : undefined}
+				kind={t(`talks.${entry.kind}`)}
+				date={{value: entry.date, label: t(`talks.${entry.id}.date`)}}
+				title={entry.title ?? t(`talks.${entry.id}.title`)}
+				titleLang={entry.title ? entry.language : undefined}
+				href={entry.url}
+				meta={
+					isTalk
+						? `${t(`talks.${entry.id}.event`)} · ${language}`
+						: `Spotify · ${language}`
+				}
+			>
+				{isTalk && <p>{t(`talks.${entry.id}.desc`)}</p>}
+				{entry.embedUrl && (
+					<Player
+						src={entry.embedUrl}
+						title={entry.title}
+						width="100%"
+						height={80}
+						allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+						loading="lazy"
+					/>
+				)}
+			</Row>
+		)
+	}
 
 	return (
 		<EditorialSection id="talks" aria-labelledby="talks-title">
@@ -27,69 +104,22 @@ const Talks = ({index}: {index: number}) => {
 
 			<Body>
 				<Anchor id="speaking" />
-				<Feature
-					href={pyconTalk.url}
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					<FeatureDate dateTime={pyconTalk.date}>
-						{t('talks.pycon.date')}
-					</FeatureDate>
-					<div>
-						<h3>
-							{t('talks.pycon.title')}{' '}
-							<span aria-hidden="true">↗</span>
-						</h3>
-						<Meta>
-							{t('talks.talk')} · {t('talks.pycon.event')} ·{' '}
-							{t(`talks.language.${pyconTalk.language}`)}
-						</Meta>
-						<p>{t('talks.pycon.desc')}</p>
-					</div>
-				</Feature>
-
-				<Anchor id="podcast" />
-				<Episodes>
-					{podcasts.map((episode) => (
-						<Episode key={episode.id}>
-							<Meta>
-								{t('talks.podcast')} ·{' '}
-								<time dateTime={episode.date}>
-									{t(`talks.${episode.id}.date`)}
-								</time>{' '}
-								· {t(`talks.language.${episode.language}`)}
-							</Meta>
-							<Player
-								src={episode.embedUrl}
-								title={episode.title}
-								width="100%"
-								height={152}
-								allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-								loading="lazy"
-							/>
-							<TextLink
-								href={episode.url}
-								lang={episode.language}
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								{episode.title}
-							</TextLink>
-						</Episode>
+				<Entries>
+					{talkEntries.map((entry) => (
+						<Entry key={entry.id}>{row(entry)}</Entry>
 					))}
-				</Episodes>
-
-				<Articles>
-					{t('talks.articles')}{' '}
-					<TextLink
-						href={swTesterUrl(lang, 'blog')}
-						target="_blank"
-						rel="noopener noreferrer"
-						aria-label={`${t('talks.articles.link')} (${t('footer.opensNew')})`}
-					>
-						{t('talks.articles.link')}
-					</TextLink>
-				</Articles>
+					<Entry>
+						<Row
+							kind={t('talks.publication')}
+							title={t('talks.articles.title')}
+							linkLabel={`${t('talks.articles.title')} – ${t('talks.articles.link')} (${t('footer.opensNew')})`}
+							href={swTesterUrl(lang, 'blog')}
+							meta="SW Tester"
+						>
+							<p>{t('talks.articles')}</p>
+						</Row>
+					</Entry>
+				</Entries>
 			</Body>
 		</EditorialSection>
 	)

@@ -1,15 +1,5 @@
 import styled from 'styled-components'
 
-const columns = `
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-
-	@media (min-width: 768px) {
-		grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
-		column-gap: 3rem;
-	}
-`
-
 /*
  * Editorial layout: hierarchy comes from type, space and a staggered rhythm.
  * Heights always follow content.
@@ -112,43 +102,60 @@ export const AreaBody = styled.div`
 `
 
 export const Stack = styled.section`
-	margin-top: clamp(3.5rem, 7vw, 5.5rem);
-	padding: var(--space-lg);
+	margin-top: clamp(3rem, 6vw, 4.5rem);
+	padding: var(--space-md) var(--space-lg) var(--space-lg);
 	border-radius: 16px;
 	background: var(--color-tint);
 `
 
 export const StackTitle = styled.h3`
-	margin: 0 0 var(--space-lg);
+	margin: 0 0 var(--space-md);
 	font-size: 1.125rem;
 	scroll-margin-top: calc(var(--nav-height) + var(--space-lg));
 `
 
+/*
+ * Compact overview: category name and tools run in one text flow on phones,
+ * wider screens set the categories side by side.
+ */
 export const ToolList = styled.dl`
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
 	margin: 0;
-	font-size: 0.875rem;
-	line-height: 1.7;
+	font-size: 0.8125rem;
+	line-height: 1.8;
+
+	@media (min-width: 600px) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-md) var(--space-xl);
+	}
+
+	@media (min-width: 1000px) {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
 `
 
 export const ToolRow = styled.div`
-	${columns}
-
 	& + & {
 		margin-top: var(--space-sm);
+		padding-top: var(--space-sm);
+		border-top: 1px solid var(--color-border);
 	}
 
 	dt {
-		color: var(--color-text-muted);
+		display: inline;
+		margin-right: var(--space-sm);
+		font-weight: 600;
 	}
 
 	dd {
+		display: inline;
 		margin: 0;
 	}
 
 	ul {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-xs) var(--space-lg);
+		display: inline;
 		list-style: none;
 		padding: 0;
 		margin: 0;
@@ -157,10 +164,41 @@ export const ToolRow = styled.div`
 	li {
 		display: inline-flex;
 		align-items: center;
-		gap: 6px;
+		gap: 5px;
+		margin-right: 0.75rem;
+		white-space: nowrap;
+	}
+
+	@media (min-width: 600px) {
+		& + & {
+			margin-top: 0;
+			padding-top: 0;
+			border-top: 0;
+		}
+
+		dt,
+		dd,
+		ul {
+			display: block;
+		}
+
+		dt {
+			margin: 0 0 2px;
+			font-weight: 400;
+			color: var(--color-text-muted);
+			padding-bottom: 2px;
+			border-bottom: 1px solid var(--color-border);
+		}
+
+		ul {
+			display: flex;
+			flex-wrap: wrap;
+		}
 	}
 
 	img {
+		width: 14px;
+		height: 14px;
 		object-fit: contain;
 	}
 

@@ -50,15 +50,18 @@ Short-term and long-term engagements. Contact by email to get started.
 Czech (native), English B2, Spanish A2, German A1. The website is available in English (/), Czech (/cs/), German (/de/) and Spanish (/es/).
 
 ## Collaboration
-Open to meaningful professional opportunities, long-term and short-term engagements, partnerships and conversations about technology.
+Open to interesting professional opportunities, technology projects and collaboration, both long-term and short-term, including partnerships.
 
 For QA services, tools and specialist articles see [sw-tester.cz](https://sw-tester.cz/).
 
 ## Pages
 - [Home](https://www.lenkasilna.cz/)
-- [Contact form](https://www.lenkasilna.cz/#contact)
+- [Contact](https://www.lenkasilna.cz/#contact)
 
 The homepage can be requested as Markdown with the header `Accept: text/markdown`.
+
+## Book a call
+- [Google Calendar booking](https://calendar.app.google/fWNxY8jnBL4UnN6h8): online meeting via Google Meet
 
 ## Elsewhere
 - [LinkedIn](https://www.linkedin.com/in/lenka-silna/)
@@ -68,4 +71,4 @@ The homepage can be requested as Markdown with the header `Accept: text/markdown
 Email: lenka.barica@gmail.com
 Web: https://www.lenkasilna.cz
 
-Last updated: November 2026
+Last updated: December 2026

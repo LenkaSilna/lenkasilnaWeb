@@ -1,9 +1,60 @@
 import type {Page} from '@playwright/test'
 import {test, expect, hydrated, LOCALES} from './fixtures'
+import {BOOKING_URL, CONTACT_FORM_ENABLED} from '../src/data/site'
+
+const FORM_OFF = 'The form is switched off in src/data/site.ts'
+
+for (const {code, path, browser, messages} of LOCALES) {
+	test.describe(`closing section ${code}`, () => {
+		test.use({locale: browser})
+
+		test('invites to a call first, LinkedIn second @smoke', async ({
+			page,
+		}) => {
+			await page.goto(`${path}#contact`)
+			const section = page.locator('#contact')
+			await expect(section.getByRole('heading', {level: 2})).toHaveText(
+				messages['contact.heading']
+			)
+			await expect(section).toContainText(messages['contact.tagline'])
+			await expect(section).toContainText(messages['contact.intro'])
+
+			const links = section.getByRole('link')
+			await expect(links).toHaveCount(2)
+			await expect(links.first()).toHaveAttribute('href', BOOKING_URL)
+			await expect(links.first()).toContainText(
+				messages['contact.booking']
+			)
+			await expect(links.last()).toContainText('LinkedIn')
+			await expect(links.first()).toHaveAccessibleDescription(
+				messages['contact.bookingNote']
+			)
+			await expect(
+				section.getByText(messages['contact.bookingNote'])
+			).toBeVisible()
+			const [primary, secondary] = await links.evaluateAll((nodes) =>
+				nodes.map((n) => getComputedStyle(n).backgroundColor)
+			)
+			expect(primary).not.toBe(secondary)
+			for (const link of await links.all())
+				expect(
+					(await link.boundingBox())!.height
+				).toBeGreaterThanOrEqual(48)
+		})
+
+		test('the form follows the configuration', async ({page}) => {
+			await page.goto(path)
+			await expect(page.locator('#contact form')).toHaveCount(
+				CONTACT_FORM_ENABLED ? 1 : 0
+			)
+		})
+	})
+}
 
 /** The mail API is always mocked in the browser: nothing is ever sent. */
 for (const {code, path, browser, messages} of LOCALES) {
 	test.describe(`contact form ${code}`, () => {
+		test.skip(!CONTACT_FORM_ENABLED, FORM_OFF)
 		test.use({locale: browser})
 
 		const fillAndSend = async (page: Page) => {
@@ -51,6 +102,7 @@ for (const {code, path, browser, messages} of LOCALES) {
 }
 
 test('does not submit without consent', async ({page}) => {
+	test.skip(!CONTACT_FORM_ENABLED, FORM_OFF)
 	let calls = 0
 	await page.route('**/api/contact/', (route) => {
 		calls++
@@ -66,6 +118,7 @@ test('does not submit without consent', async ({page}) => {
 })
 
 test('a too short message is stopped in the browser', async ({page}) => {
+	test.skip(!CONTACT_FORM_ENABLED, FORM_OFF)
 	let calls = 0
 	await page.route('**/api/contact/', (route) => {
 		calls++

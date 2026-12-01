@@ -17,6 +17,12 @@ export const PROFILE_LINKS = {
 export const BOOKING_URL: string =
 	'https://calendar.app.google/fWNxY8jnBL4UnN6h8'
 
+/**
+ * Shows the contact form below the call-to-action buttons. The form and
+ * `/api/contact` stay in the code so it can be switched back on.
+ */
+export const CONTACT_FORM_ENABLED: boolean = false
+
 export const CV_PATH = '/cv/LS-CZ-QA-2026.pdf'
 
 /** Canonical URL of the homepage in the given language. */

@@ -7,8 +7,7 @@ import {
 	faqEntries,
 	formatPeriod,
 	languageCodes,
-	podcasts,
-	pyconTalk,
+	talkEntries,
 	toolCategories,
 } from '../../../components/home/homeData'
 import {publicLabProjects} from '../../../components/home/labData'
@@ -71,11 +70,12 @@ function homeMarkdown(locale: Locale): string {
 		: ''
 
 	const talks = [
-		`- [${t('talks.pycon.title')}](${pyconTalk.url}) — ${t('talks.pycon.event')}, ${pyconTalk.date}`,
-		...podcasts.map(
-			(p) => `- [${p.title}](${p.url}) — ${t('talks.podcast')}, ${p.date}`
+		...talkEntries.map((entry) =>
+			entry.kind === 'talk'
+				? `- [${t(`talks.${entry.id}.title`)}](${entry.url}) — ${t(`talks.${entry.id}.event`)}, ${entry.date}`
+				: `- [${entry.title}](${entry.url}) — ${t('talks.podcast')}, ${entry.date}`
 		),
-		`- [${t('talks.articles')}](${swTesterUrl(locale, 'blog')})`,
+		`- [${t('talks.articles.title')}](${swTesterUrl(locale, 'blog')}) — ${t('talks.articles')}`,
 	].join('\n')
 
 	return [
@@ -121,13 +121,16 @@ function homeMarkdown(locale: Locale): string {
 		`## ${t('services.title')}`,
 		`[${t('services.cta')}](${swTesterUrl(locale)})`,
 		`## ${t('contact.heading')}`,
+		t('contact.tagline'),
 		t('contact.intro'),
 		[
-			`- Web: ${localeUrl(locale)}#contact`,
-			'- Email: lenka.barica@gmail.com',
+			BOOKING_URL
+				? `- ${t('contact.booking')} (${t('contact.bookingNote')}): ${BOOKING_URL}`
+				: '',
 			`- LinkedIn: ${PROFILE_LINKS.linkedin}`,
+			'- Email: lenka.barica@gmail.com',
 			`- GitHub: ${PROFILE_LINKS.github}`,
-			BOOKING_URL ? `- ${t('contact.booking')}: ${BOOKING_URL}` : '',
+			`- Web: ${localeUrl(locale)}#contact`,
 		]
 			.filter(Boolean)
 			.join('\n'),

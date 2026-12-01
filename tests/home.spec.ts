@@ -302,3 +302,37 @@ test('CV download is available', async ({page, request}) => {
 	expect(response.status()).toBe(200)
 	expect(response.headers()['content-type']).toContain('pdf')
 })
+
+for (const {code, path, browser, messages} of LOCALES) {
+	test.describe(`talks ${code}`, () => {
+		test.use({locale: browser})
+
+		test('talks, podcasts and articles share one layout', async ({
+			page,
+		}) => {
+			await page.goto(path)
+			const entries = page.locator('#talks ol > li')
+			await expect(entries).toHaveCount(4)
+			await expect(entries.locator('h3 a[target="_blank"]')).toHaveCount(
+				4
+			)
+			await expect(entries.last()).toContainText(
+				messages['talks.publication']
+			)
+			// Newest first.
+			const dates = await entries
+				.locator('time')
+				.evaluateAll((nodes) =>
+					nodes.map((n) => n.getAttribute('datetime')!)
+				)
+			expect(dates).toEqual([...dates].sort().reverse())
+		})
+	})
+}
+
+test('the Czech name of the quality area', async ({page}) => {
+	await page.goto('/cs/')
+	await expect(page.locator('#expertise-quality')).toHaveText(
+		'Kvalita softwaru a automatizace'
+	)
+})
